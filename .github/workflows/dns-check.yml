@@ -19,3 +19,11 @@ jobs:
           echo "== HTTP =="; curl -sSI http://gitkorrekt.com/ | head -8 || true
           echo "== HTTPS =="; curl -sSI https://gitkorrekt.com/ | head -8 || true
           echo "== CERT =="; echo | openssl s_client -servername gitkorrekt.com -connect gitkorrekt.com:443 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true
+      - name: DNSSEC validation
+        run: |
+          echo "== Google DoH =="
+          curl -s 'https://dns.google/resolve?name=gitkorrekt.com&type=A&do=true' | python3 -c 'import sys,json; d=json.load(sys.stdin); print("status",d.get("Status"),"AD",d.get("AD")); print(d.get("Answer"))'
+          echo "== DS =="
+          curl -s 'https://dns.google/resolve?name=gitkorrekt.com&type=DS&do=true' | python3 -c 'import sys,json; d=json.load(sys.stdin); print("status",d.get("Status"),"AD",d.get("AD")); print(d.get("Answer"))'
+          echo "== DNSKEY =="
+          curl -s 'https://dns.google/resolve?name=gitkorrekt.com&type=DNSKEY&do=true' | python3 -c 'import sys,json; d=json.load(sys.stdin); print("status",d.get("Status"),"AD",d.get("AD")); print(d.get("Answer"))'
