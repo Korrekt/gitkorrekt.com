@@ -61,7 +61,7 @@
           <span class="icon" data-icon="triangle-alert" data-icon-size="18"></span>
           <p>
             <strong>Under development. Do not use in production.</strong>
-            The backend storage format is not stable yet. Develop with Korrekt; do not deploy it.
+            The backend storage format is not stable yet. Development welcome, but do not deploy it.
           </p>
         </div>
       </div>
@@ -318,7 +318,7 @@
           </div>
           <div class="cluster landing-open__actions">
             <a class="btn btn--dark" href="#run">Run the development stack</a>
-            <a class="btn btn--ghost" href="#scope">See what it is not</a>
+            <a class="btn btn--ghost" href="#scope">See the scope</a>
           </div>
         </div>
       </section>
@@ -326,62 +326,131 @@
       <section class="landing-band landing-band--muted" id="scope" aria-labelledby="scope-title">
         <div class="wrap landing-band__inner">
           <div class="landing-section__head">
-            <p class="landing-eyebrow">What it is not</p>
+            <p class="landing-eyebrow">Scope</p>
             <h2 id="scope-title">Small on purpose.</h2>
             <p class="lede">
-              Each of these is a decision with a reason, not a gap waiting to be filled.
+              Both columns are decisions with a reason, not a gap waiting to be filled.
             </p>
           </div>
-          <div class="card landing-scope">
-            <ul class="list">
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">No SSH transport.</div>
-                  <div class="list__meta">HTTPS only. One transport, one authorization path.</div>
-                </div>
-              </li>
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">No Git LFS.</div>
-                  <div class="list__meta">A repository that needs it needs different software.</div>
-                </div>
-              </li>
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">No forks.</div>
-                  <div class="list__meta">
-                    Contributions arrive as proposal branches inside one repository.
-                  </div>
-                </div>
-              </li>
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">Squash only.</div>
-                  <div class="list__meta">
-                    Merge commits and rebase merges cannot be produced, and pretending otherwise would
-                    lose review fidelity.
-                  </div>
-                </div>
-              </li>
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">No GitHub Actions or GitLab API.</div>
-                  <div class="list__meta">One compatibility surface, done properly.</div>
-                </div>
-              </li>
-              <li class="list__row">
-                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-                <div class="list__main">
-                  <div class="list__title">No wiki, registry, Pages or Discussions.</div>
-                  <div class="list__meta">Harbor and ECR do registries better than a forge can.</div>
-                </div>
-              </li>
-            </ul>
+          <div class="landing-scope-grid">
+            <div class="card landing-scope-card landing-scope-card--in">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="check" data-icon-size="18"></span>
+                <h3 class="card__title">In scope</h3>
+              </div>
+              <div class="card__body card__body--tight">
+                <ul class="list">
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Git over HTTPS.</div>
+                      <div class="list__meta">
+                        Clone, push, fetch, branch and tag; branch protection runs before a ref moves.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Issues and their edges.</div>
+                      <div class="list__meta">Labels, milestones, assignees, dependencies, priority and dates.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Pull requests and review.</div>
+                      <div class="list__meta">
+                        Threads, suggested changes, closing keywords and per-path approvals.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">CI with a lease.</div>
+                      <div class="list__meta">
+                        A leased runner, short-lived job capabilities and OIDC identity tokens.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Search and four views.</div>
+                      <div class="list__meta">
+                        Repositories, issues and pulls; board, backlog, issues and Gantt from one
+                        list.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Identity without passwords.</div>
+                      <div class="list__meta">OIDC, passkeys and one-time codes. No self-registration.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="card landing-scope-card landing-scope-card--out">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="x" data-icon-size="18"></span>
+                <h3 class="card__title">Out of scope</h3>
+              </div>
+              <div class="card__body card__body--tight">
+                <ul class="list">
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">No SSH transport.</div>
+                      <div class="list__meta">HTTPS only. One transport, one authorization path.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">No Git LFS.</div>
+                      <div class="list__meta">A repository that needs it needs different software.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">No forks.</div>
+                      <div class="list__meta">
+                        Contributions arrive as proposal branches inside one repository.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">Squash only.</div>
+                      <div class="list__meta">
+                        Merge commits and rebase merges cannot be produced, and pretending otherwise
+                        would lose review fidelity.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">No GitHub Actions or GitLab API.</div>
+                      <div class="list__meta">One compatibility surface, done properly.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                    <div class="list__main">
+                      <div class="list__title">No wiki, registry, Pages or Discussions.</div>
+                      <div class="list__meta">Harbor and ECR do registries better than a forge can.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -408,7 +477,7 @@
                   <strong>Do not use this in production.</strong>
                   The backend storage format is not stable yet, so an upgrade may not read what an
                   earlier build wrote. The stack is one store node, a development IdP, a mail sink and
-                  plain HTTP on <code>*.localhost</code>. Develop with it; do not deploy it.
+                  plain HTTP on <code>*.localhost</code>. Development welcome, but do not deploy it.
                 </div>
               </div>
             </div>

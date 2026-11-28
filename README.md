@@ -2,7 +2,7 @@
 
 > **Under development. Do not use in production.**
 > The backend storage format is not stable yet: an upgrade may not read what an
-> earlier build wrote. Develop with Korrekt; do not deploy it.
+> earlier build wrote. Development welcome, but do not deploy it.
 
 The landing page for [Korrekt](https://gitkorrekt.com), an independent self-hosted
 Git forge with a GitHub Enterprise-compatible API surface.

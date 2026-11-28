@@ -251,8 +251,28 @@
 .landing-grid .card + .card {
   margin-top: 0;
 }
-.landing-scope {
+.landing-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
   margin-top: var(--s5);
+}
+.landing-scope-grid .card + .card {
+  margin-top: 0;
+}
+.landing-band .card.landing-scope-card--in {
+  border-top-color: var(--open);
+}
+.landing-band .card.landing-scope-card--out {
+  border-top-color: var(--fail);
+}
+.landing-scope-card--in .card__head .icon,
+.landing-scope-card--in .list__icon {
+  color: var(--open);
+}
+.landing-scope-card--out .card__head .icon,
+.landing-scope-card--out .list__icon {
+  color: var(--fail);
 }
 .landing-card__head {
   display: flex;
@@ -469,6 +489,9 @@
     grid-template-columns: 1fr;
   }
   .landing-open {
+    grid-template-columns: 1fr;
+  }
+  .landing-scope-grid {
     grid-template-columns: 1fr;
   }
 }
