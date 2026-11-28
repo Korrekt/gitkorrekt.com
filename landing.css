@@ -24,13 +24,12 @@
 }
 .landing-alert__inner {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--s3);
   padding: var(--s3) 0;
 }
 .landing-alert__inner .icon {
   flex: none;
-  margin-top: var(--s0);
 }
 .landing-alert p {
   font-size: 14px;

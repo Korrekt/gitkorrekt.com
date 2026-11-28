@@ -35,8 +35,8 @@ framework changes, copy the three files again rather than editing them here.
 
 `screenshots/` holds real captures of the demo repository `octocat/enroute-041`
 in the development stack, in light and dusk. The issue console is captured at
-1440×900 and cropped to the 1359px console, showing the left filter rail, the
-issue list and the right detail sidebar; the file console is 1024×768. The page
+1440×900 and cropped to 1359×860, showing the left filter rail, the issue list
+and the right detail sidebar; the file console is 1024×768. The page
 swaps the pair when the theme changes.
 
 Regenerate the data with `scripts/seed-demo.ts` in the product repository, then
