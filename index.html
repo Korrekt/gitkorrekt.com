@@ -46,8 +46,8 @@
       </div>
       <nav class="header__bottom wrap" aria-label="Sections">
         <div class="tabs">
-          <a class="tab" href="#features"><span>Features</span></a>
           <a class="tab" href="#console"><span>Console</span></a>
+          <a class="tab" href="#features"><span>Features</span></a>
           <a class="tab" href="#principles"><span>Why open</span></a>
           <a class="tab" href="#scope"><span>Scope</span></a>
           <a class="tab" href="#run"><span>Run it</span></a>
@@ -81,7 +81,7 @@
               </p>
               <div class="cluster landing-hero__actions">
                 <a class="btn btn--dark" href="#run">Run the development stack</a>
-                <a class="btn btn--ghost" href="#features">See what it does</a>
+                <a class="btn btn--ghost" href="#console">See what it does</a>
               </div>
               <p class="landing-hero__note small">
                 MIT licensed · development build · not for production
@@ -108,6 +108,36 @@
               </figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="landing-band landing-band--dark" id="console" aria-labelledby="console-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">Inside the forge</p>
+            <h2 id="console-title">The tree, the branch rail and the file in one console.</h2>
+            <p class="lede">
+              Code, issues and pull requests share one console. A branch has a URL. A file has a page.
+              You can open its history with one click.
+            </p>
+          </div>
+          <figure class="landing-shot landing-shot--wide">
+            <img
+              class="shot-light"
+              src="screenshots/code-light.png"
+              alt="The file console: a tree and branch rail beside compose.yaml, with its blame and history tabs."
+              width="1024"
+              height="768"
+            />
+            <img
+              class="shot-dusk"
+              src="screenshots/code-dusk.png"
+              alt="The same file console in the dusk theme."
+              width="1024"
+              height="768"
+            />
+            <figcaption>compose.yaml on main, with the tree and branch rail beside it.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -166,11 +196,11 @@
             <article class="card">
               <div class="card__head landing-card__head">
                 <span class="icon" data-icon="workflow" data-icon-size="18"></span>
-                <h3 class="card__title">CI with leased runners</h3>
+                <h3 class="card__title">CI with temporary runners</h3>
               </div>
               <div class="card__body landing-card__body">
-                A pipeline format we own. Jobs run on a leased runner with short-lived credentials and
-                OIDC tokens. No job gets a long-lived secret.
+                A pipeline format we own. Each job gets a temporary runner and short-lived
+                credentials. No job gets a long-lived secret.
               </div>
             </article>
             <article class="card">
@@ -209,7 +239,7 @@
                 <h3 class="card__title">Operable, not production-ready</h3>
               </div>
               <div class="card__body landing-card__body">
-                We design and test three store voters, lease-based queues and verified snapshots. The
+                We design and test three store voters, reliable queues and verified snapshots. The
                 storage format can still change. Do not use it for a forge you depend on.
               </div>
             </article>
@@ -218,36 +248,6 @@
             Also: releases and assets, webhooks, push mirrors, a resumable importer, notifications,
             organisation teams and an audit log that refuses to continue when it cannot write.
           </p>
-        </div>
-      </section>
-
-      <section class="landing-band landing-band--dark" id="console" aria-labelledby="console-title">
-        <div class="wrap landing-band__inner">
-          <div class="landing-section__head">
-            <p class="landing-eyebrow">Inside the forge</p>
-            <h2 id="console-title">The tree, the branch rail and the file in one console.</h2>
-            <p class="lede">
-              Code, issues and pull requests share one console. A branch has a URL. A file has a page.
-              You can open its history with one click.
-            </p>
-          </div>
-          <figure class="landing-shot landing-shot--wide">
-            <img
-              class="shot-light"
-              src="screenshots/code-light.png"
-              alt="The file console: a tree and branch rail beside compose.yaml, with its blame and history tabs."
-              width="1024"
-              height="768"
-            />
-            <img
-              class="shot-dusk"
-              src="screenshots/code-dusk.png"
-              alt="The same file console in the dusk theme."
-              width="1024"
-              height="768"
-            />
-            <figcaption>compose.yaml on main, with the tree and branch rail beside it.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -371,9 +371,9 @@
                   <li class="list__row">
                     <span class="list__icon"><span class="icon" data-icon="check" data-icon-size="18"></span></span>
                     <div class="list__main">
-                      <div class="list__title">CI with leased runners.</div>
+                      <div class="list__title">CI with temporary runners.</div>
                       <div class="list__meta">
-                        Jobs run on a leased runner with short-lived credentials and OIDC tokens.
+                        Each job gets a temporary runner and short-lived credentials.
                       </div>
                     </div>
                   </li>
@@ -435,17 +435,14 @@
                     <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
                     <div class="list__main">
                       <div class="list__title">Squash commits only.</div>
-                      <div class="list__meta">
-                        Korrekt cannot create merge commits or rebase commits. Those commits would hide
-                        review history.
-                      </div>
+                      <div class="list__meta">Korrekt cannot create merge commits or rebase commits.</div>
                     </div>
                   </li>
                   <li class="list__row">
                     <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
                     <div class="list__main">
-                      <div class="list__title">No GitHub Actions or GitLab API.</div>
-                      <div class="list__meta">Korrekt supports one compatibility API.</div>
+                      <div class="list__title">No GitHub Actions or GitLab CI.</div>
+                      <div class="list__meta">Korrekt runs its own pipeline format.</div>
                     </div>
                   </li>
                   <li class="list__row">

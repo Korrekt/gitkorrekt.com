@@ -434,6 +434,9 @@
   align-items: center;
   gap: var(--s3);
 }
+.landing-foot__brand p {
+  margin-top: var(--s1);
+}
 .landing-foot .brand__mark {
   width: 28px;
   height: 28px;
