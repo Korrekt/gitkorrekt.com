@@ -432,7 +432,7 @@
 .landing-foot__brand {
   display: flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s3);
 }
 .landing-foot .brand__mark {
   width: 28px;
