@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Korrekt — a self-hosted Git forge</title>
+    <title>Korrekt — an independent self-hosted Git forge</title>
     <meta
       name="description"
-      content="Korrekt is a self-hosted Git forge under active development. Do not use it in production: the backend storage format is not stable yet. HTTPS Git, issues, pull requests, reviews, approvals, CI and search in one MIT-licensed service."
+      content="Korrekt is an independent, self-hosted Git forge under active development. Do not use it in production: the backend storage format is not stable yet. HTTPS Git, issues, pull requests, reviews, approvals, CI and search in one MIT-licensed service."
     />
     <meta name="theme-color" content="#080a0d" />
     <link rel="canonical" href="https://gitkorrekt.com/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gitkorrekt.com/" />
-    <meta property="og:title" content="Korrekt — a self-hosted Git forge" />
+    <meta property="og:title" content="Korrekt — an independent self-hosted Git forge" />
     <meta
       property="og:description"
-      content="git, gh and your editor work unmodified. Issues, pull requests, reviews, approvals and CI in one service you run yourself. Under development — do not use in production. MIT licensed."
+      content="An independent self-hosted Git forge with a GitHub Enterprise-compatible API surface: git, gh and your editor work unmodified. Issues, pull requests, reviews, approvals and CI in one service you run yourself. Under development — do not use in production. MIT licensed."
     />
     <link rel="stylesheet" href="framework.css" />
     <link rel="stylesheet" href="landing.css" />
@@ -70,15 +70,14 @@
         <div class="wrap">
           <div class="landing-hero">
             <div class="landing-hero__copy">
-              <p class="landing-eyebrow">Self-hosted Git forge — under development</p>
-              <h1 class="landing-hero__title" id="hero-title">
-                A Git forge that speaks GitHub Enterprise Server.
-              </h1>
+              <p class="landing-eyebrow">Independent, self-hosted Git forge — under development</p>
+              <h1 class="landing-hero__title" id="hero-title">An independent Git forge.</h1>
               <p class="lede landing-hero__lede">
-                <code>git</code>, <code>gh</code> and your editor work unmodified. Issues, pull
-                requests, reviews, approvals, CI and search are one service you run yourself. It is
-                under active development: the storage format is not stable yet, so do not use it in
-                production.
+                Korrekt is its own forge: issues, pull requests, reviews, approvals, CI and search
+                in one service you run yourself. It exposes a GitHub Enterprise-compatible API
+                surface, so <code>git</code>, <code>gh</code> and your editor work unmodified —
+                compatibility, not a clone. It is under active development; the storage format is
+                not stable yet, so do not use it in production.
               </p>
               <div class="cluster landing-hero__actions">
                 <a class="btn btn--dark" href="#run">Run the development stack</a>
@@ -251,69 +250,75 @@
         </div>
       </section>
 
-      <section class="landing-band" id="principles" aria-labelledby="principles-title">
+      <section class="landing-band landing-band--yellow" id="principles" aria-labelledby="principles-title">
         <div class="wrap landing-band__inner">
           <div class="landing-section__head">
             <p class="landing-eyebrow">Why this exists</p>
-            <h2 id="principles-title">We judge the patch, not the author.</h2>
+            <h2 id="principles-title">Open by construction.</h2>
             <p class="lede">
-              Software is cheap to produce now. The advantage is how fast an idea becomes something
-              that works. A forge that spends its time deciding who is allowed to write hands that
-              time to someone who does not care.
+              In the age of AI, code is cheap. Locking simple features — especially security
+              features like multi-user approval — behind a licence gate is not a business model. It
+              is an invitation to be rewritten.
             </p>
           </div>
-          <div class="landing-grid">
-            <article class="card">
-              <div class="card__head landing-card__head">
-                <span class="icon" data-icon="check" data-icon-size="18"></span>
-                <h3 class="card__title">It has tests.</h3>
-              </div>
-              <div class="card__body landing-card__body">
-                Behaviour the change introduces or fixes is covered by a test that would fail without
-                it. The hook path is security-critical; it is never exempt.
-              </div>
-            </article>
-            <article class="card">
-              <div class="card__head landing-card__head">
-                <span class="icon" data-icon="people" data-icon-size="18"></span>
-                <h3 class="card__title">It was reviewed.</h3>
-              </div>
-              <div class="card__body landing-card__body">
-                Someone read the diff and the reasoning and will put their name on it. Review is where
-                judgement enters, and it is the only place it needs to.
-              </div>
-            </article>
-            <article class="card">
-              <div class="card__head landing-card__head">
-                <span class="icon" data-icon="scale" data-icon-size="18"></span>
-                <h3 class="card__title">It is in scope.</h3>
-              </div>
-              <div class="card__body landing-card__body">
-                It belongs in a forge. Meet those three and it goes in, whoever or whatever wrote it.
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-band landing-band--yellow" id="free" aria-labelledby="free-title">
-        <div class="wrap landing-band__inner">
-          <div class="landing-free">
-            <div>
-              <p class="landing-eyebrow">Free means free</p>
-              <h2 id="free-title">
-                No seat count. No paid tier. No security control sold as an upgrade.
-              </h2>
-              <p class="lede">
-                The whole forge is one MIT-licensed build. Audit, approvals and policy are in every
-                installation.
+          <div class="landing-open">
+            <div class="landing-open__copy">
+              <p>
+                Software should be open. Operations — running it, supporting it, being accountable
+                for it — is what a company can sell. Korrekt is one MIT-licensed build: no seat
+                count, no paid tier, no security control sold as an upgrade. Audit, approvals,
+                policy and CI are in every installation.
+              </p>
+              <p>
+                A feature that exists only to justify a licence is a feature someone will replace. A
+                number that counts people instead of work — a seat, a monthly active user, a licence
+                tier — is the easiest thing in software to route around.
+              </p>
+              <p>
+                The bar is the change, not the author. A patch only needs a test that would fail
+                without it, a reviewer who will put their name on it, and a place in a forge.
               </p>
             </div>
-            <div class="cluster">
-              <a class="btn btn--dark" href="#run">Run the development stack</a>
-              <a class="btn btn--ghost" href="#principles">Read the principles</a>
+            <div class="card landing-criteria">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="check" data-icon-size="18"></span>
+                <h3 class="card__title">The bar for a patch</h3>
+              </div>
+              <div class="card__body card__body--tight">
+                <ul class="list">
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">It has tests.</div>
+                      <div class="list__meta">
+                        Behaviour the change introduces or fixes is covered by a test that would fail
+                        without it. The hook path is security-critical; it is never exempt.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">It was reviewed.</div>
+                      <div class="list__meta">
+                        Someone read the diff and the reasoning and will put their name on it.
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">It is in scope.</div>
+                      <div class="list__meta">
+                        It belongs in a forge. Meet those three and it goes in, whoever or whatever
+                        wrote it.
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </div>
+          </div>
+          <div class="cluster landing-open__actions">
+            <a class="btn btn--dark" href="#run">Run the development stack</a>
+            <a class="btn btn--ghost" href="#scope">See what it is not</a>
           </div>
         </div>
       </section>
@@ -461,10 +466,16 @@
           <a href="#scope">Scope</a>
           <a href="https://github.com/Korrekt/korrekt">Source</a>
         </nav>
-        <p class="muted small landing-foot__meta">
-          Under development · not for production · MIT licensed. Bundled icons keep their own
-          notices; see <a href="LUCIDE-LICENSE.txt">Lucide</a>.
-        </p>
+        <div class="landing-foot__meta">
+          <p class="muted small">
+            Under development · not for production · MIT licensed. Bundled icons keep their own
+            notices; see <a href="LUCIDE-LICENSE.txt">Lucide</a>.
+          </p>
+          <p class="muted small">
+            GitHub is a trademark of GitHub, Inc. Korrekt is independent and is not affiliated with
+            or endorsed by GitHub.
+          </p>
+        </div>
       </div>
     </footer>
   </body>

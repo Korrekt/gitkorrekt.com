@@ -269,6 +269,13 @@
 .landing-band .card {
   border-top: 3px solid var(--primary);
 }
+.landing-band--yellow .card {
+  border-top-color: var(--primary-ink);
+}
+.landing-band--yellow .card__title,
+.landing-band--yellow .list__title {
+  color: var(--ink);
+}
 .landing-band--dark .card {
   background: var(--header-pill);
   border-color: var(--header-line);
@@ -307,27 +314,29 @@
   color: var(--header-ink);
 }
 
-.landing-free {
+.landing-open {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: var(--s6);
-  align-items: center;
+  align-items: start;
+  margin-top: var(--s5);
 }
-.landing-free h2 {
-  margin-top: var(--s2);
-  max-width: 22ch;
-  font-size: clamp(30px, 3.4vw, 46px);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+.landing-open > * {
+  min-width: 0;
 }
-.landing-free .lede {
+.landing-open__copy {
+  max-width: 68ch;
+}
+.landing-open__copy p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--primary-ink);
+}
+.landing-open__copy p + p {
   margin-top: var(--s3);
-  max-width: 52ch;
-  font-size: 18px;
 }
-.landing-free .cluster {
-  justify-content: flex-end;
+.landing-open__actions {
+  margin-top: var(--s5);
 }
 
 .landing-run {
@@ -433,6 +442,9 @@
 .landing-foot__meta {
   flex-basis: 100%;
 }
+.landing-foot__meta p + p {
+  margin-top: var(--s2);
+}
 .landing-foot__meta a {
   color: var(--header-soft);
   text-decoration: underline;
@@ -456,11 +468,8 @@
   .landing-run {
     grid-template-columns: 1fr;
   }
-  .landing-free {
+  .landing-open {
     grid-template-columns: 1fr;
-  }
-  .landing-free .cluster {
-    justify-content: flex-start;
   }
 }
 

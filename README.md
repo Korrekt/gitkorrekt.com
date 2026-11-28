@@ -4,8 +4,8 @@
 > The backend storage format is not stable yet: an upgrade may not read what an
 > earlier build wrote. Develop with Korrekt; do not deploy it.
 
-The landing page for [Korrekt](https://gitkorrekt.com), a self-hosted Git forge
-that speaks GitHub Enterprise Server.
+The landing page for [Korrekt](https://gitkorrekt.com), an independent self-hosted
+Git forge with a GitHub Enterprise-compatible API surface.
 
 Static HTML, CSS and JavaScript. No build step and no runtime dependencies; the
 only binaries are the screenshots.
@@ -65,6 +65,11 @@ At the DNS provider, replace the parking records with GitHub Pages:
 Once the domain resolves to Pages, GitHub issues the certificate for
 `gitkorrekt.com` (before that it only has `*.github.io`). Then enable
 **Enforce HTTPS** in the repository's Pages settings.
+
+## Trademarks
+
+GitHub is a trademark of GitHub, Inc. Korrekt is independent and is not
+affiliated with or endorsed by GitHub.
 
 ## License
 
