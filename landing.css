@@ -1,0 +1,207 @@
+/* Marketing chrome only. framework.css owns the tokens, masthead, cards, lists,
+   buttons and states; this file adds the landing page's layout and its one command
+   block. It names no colour, radius or shadow the framework does not already carry. */
+
+.landing-header-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control);
+  padding: 0 var(--s2);
+  color: var(--header-soft);
+  font: 600 14px/1 var(--font);
+}
+.landing-header-link:hover {
+  color: var(--header-ink);
+  background: var(--header-hover);
+  text-decoration: none;
+}
+
+.landing-status {
+  margin-bottom: var(--s4);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--s7);
+  align-items: center;
+  padding: var(--s7) 0 var(--s8);
+}
+.landing-eyebrow {
+  font: 700 13px/1.2 var(--font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.landing-hero__title {
+  margin-top: var(--s3);
+  max-width: 20ch;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.landing-hero__lede {
+  margin-top: var(--s4);
+  max-width: 60ch;
+}
+.landing-hero__actions {
+  margin-top: var(--s5);
+}
+.landing-hero__note {
+  margin-top: var(--s4);
+}
+.landing-preview {
+  margin: 0;
+}
+.landing-preview .card__head {
+  flex-wrap: wrap;
+}
+.landing-preview .list__row {
+  align-items: center;
+}
+.landing-preview .list__title {
+  font-size: 15px;
+}
+
+.landing-section {
+  margin-top: var(--s8);
+}
+.landing-section__head {
+  max-width: 76ch;
+}
+.landing-section__head h2 {
+  margin-top: var(--s2);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.landing-section__head .lede {
+  margin-top: var(--s3);
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.landing-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.landing-grid .card + .card {
+  margin-top: 0;
+}
+.landing-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.landing-card__head .icon {
+  color: var(--muted);
+}
+.landing-card__body {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.landing-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--s5);
+  margin-top: var(--s5);
+  align-items: start;
+}
+.landing-run > * {
+  min-width: 0;
+}
+.landing-command {
+  margin: 0;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  overflow-x: auto;
+  font: 14px/1.7 var(--mono);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.landing-command code {
+  font: inherit;
+}
+.landing-command .prompt {
+  color: var(--faint);
+  user-select: none;
+}
+.landing-command .command {
+  color: var(--ink);
+  font-weight: 650;
+}
+.landing-run .notice {
+  margin-top: var(--s4);
+}
+
+.landing-foot {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  flex-wrap: wrap;
+}
+.landing-foot__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.landing-foot .brand__mark {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+}
+.landing-foot nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  flex-wrap: wrap;
+}
+.landing-foot nav a {
+  color: var(--muted);
+  font-size: 14px;
+}
+.landing-foot nav a:hover {
+  color: var(--brand-ink);
+}
+.landing-foot__meta {
+  flex-basis: 100%;
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+    padding-top: var(--s6);
+  }
+  .landing-hero__title {
+    max-width: none;
+  }
+  .landing-run {
+    grid-template-columns: 1fr;
+  }
+  .landing-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+  }
+  .landing-header-link {
+    display: none;
+  }
+  .landing-foot nav {
+    margin-left: 0;
+  }
+}
