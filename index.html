@@ -49,6 +49,7 @@
           <a class="tab" href="#console"><span>Console</span></a>
           <a class="tab" href="#features"><span>Features</span></a>
           <a class="tab" href="#principles"><span>Why open</span></a>
+          <a class="tab" href="#contributing"><span>Contributing</span></a>
           <a class="tab" href="#scope"><span>Scope</span></a>
           <a class="tab" href="#run"><span>Run it</span></a>
         </div>
@@ -259,8 +260,7 @@
             <p class="lede">
               AI makes code cheap to produce. That changes what a licence can protect. Locking simple
               features — especially security features such as multi-user approval — is not a business
-              model.
-              Someone will rewrite the software.
+              model. Someone will rewrite the software.
             </p>
           </div>
           <div class="landing-open">
@@ -268,50 +268,33 @@
               <p>
                 Software should be open. A company can sell operations: running the service,
                 supporting it and taking responsibility for it. Korrekt is one MIT-licensed build.
-                There is no seat count and no paid tier. We do not sell security as an upgrade.
-                Audit, approvals, policy and CI are in every installation.
               </p>
               <p>
                 If a feature exists only to justify a licence, someone will replace it. Seat counts,
                 monthly active users and licence tiers measure people, not work. People find a way
                 around these limits.
               </p>
-              <p>
-                A patch needs three things.
-              </p>
             </div>
             <div class="card landing-criteria">
               <div class="card__head landing-card__head">
                 <span class="icon" data-icon="check" data-icon-size="18"></span>
-                <h3 class="card__title">The bar for a patch</h3>
+                <h3 class="card__title">What is free</h3>
               </div>
               <div class="card__body card__body--tight">
                 <ul class="list">
                   <li class="list__row">
                     <div class="list__main">
-                      <div class="list__title">It has tests.</div>
-                      <div class="list__meta">
-                        A test covers the behaviour that the change adds or fixes. The test fails
-                        without the change. The hook path is important for security. It always needs a
-                        test.
-                      </div>
+                      <div class="list__title">No seat count or paid tier.</div>
                     </div>
                   </li>
                   <li class="list__row">
                     <div class="list__main">
-                      <div class="list__title">It was reviewed.</div>
-                      <div class="list__meta">
-                        A person read the change and the reason for it. They will put their name on it.
-                      </div>
+                      <div class="list__title">No security control sold as an upgrade.</div>
                     </div>
                   </li>
                   <li class="list__row">
                     <div class="list__main">
-                      <div class="list__title">It is in scope.</div>
-                      <div class="list__meta">
-                        It belongs in a forge. If it meets all three, it goes in. It does not matter
-                        who wrote it.
-                      </div>
+                      <div class="list__title">Audit, approvals, policy and CI in every install.</div>
                     </div>
                   </li>
                 </ul>
@@ -321,6 +304,47 @@
           <div class="cluster landing-open__actions">
             <a class="btn btn--dark" href="#run">Run the development stack</a>
             <a class="btn btn--ghost" href="#scope">See the scope</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-band" id="contributing" aria-labelledby="contributing-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">Contributing</p>
+            <h2 id="contributing-title">Good code is good code.</h2>
+            <p class="lede">AI is welcome. So is a person. The patch must pass three checks.</p>
+          </div>
+          <div class="landing-grid">
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="check" data-icon-size="18"></span>
+                <h3 class="card__title">It has tests.</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                A test covers the behaviour that the change adds or fixes. The test fails without the
+                change. The hook path is important for security. It always needs a test.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="people" data-icon-size="18"></span>
+                <h3 class="card__title">It was reviewed.</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                A person read the change and the reason for it. They will put their name on it.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="scale" data-icon-size="18"></span>
+                <h3 class="card__title">It is in scope.</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                It belongs in a forge. If it meets all three, it goes in. It does not matter who wrote
+                it.
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -534,6 +558,7 @@
         <nav aria-label="Footer">
           <a href="#features">Features</a>
           <a href="#principles">Why open</a>
+          <a href="#contributing">Contributing</a>
           <a href="#scope">Scope</a>
           <a href="https://github.com/Korrekt/korrekt">Source</a>
         </nav>
