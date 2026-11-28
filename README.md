@@ -31,6 +31,16 @@ files again rather than editing them here.
 
 `favicon.svg` is the product's brand mark.
 
+## Screenshots
+
+`screenshots/` holds real captures of the demo repository `octocat/enroute-041`
+in the development stack, in light and dusk. The issue console is 1440×768 and
+the file console is 1024×768; the page swaps the pair when the theme changes.
+
+Regenerate the data with `scripts/seed-demo.ts` in the product repository, then
+capture the issue console at `/octocat/enroute-041/issues?selected=49` and
+`compose.yaml` at `/octocat/enroute-041/blob/main/compose.yaml`.
+
 ## Deploy
 
 GitHub Pages serves the repository root. `CNAME` binds the site to

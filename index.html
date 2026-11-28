@@ -47,6 +47,7 @@
       <nav class="header__bottom wrap" aria-label="Sections">
         <div class="tabs">
           <a class="tab" href="#features"><span>Features</span></a>
+          <a class="tab" href="#console"><span>Console</span></a>
           <a class="tab" href="#principles"><span>Principles</span></a>
           <a class="tab" href="#scope"><span>Scope</span></a>
           <a class="tab" href="#run"><span>Run it</span></a>
@@ -85,69 +86,28 @@
           </p>
         </div>
 
-        <div aria-hidden="true">
-          <div class="card landing-preview">
-            <div class="card__head">
-              <div class="cluster">
-                <span class="avatar avatar--sm" data-user="korrekt"></span>
-                <b>korrekt/korrekt</b>
-                <span class="pill pill--public">
-                  <span class="icon" data-icon="globe" data-icon-size="14"></span>Public
-                </span>
-              </div>
-              <div class="cluster">
-                <span class="state state--open">
-                  <span class="state__icon" data-icon="shut" data-icon-size="16"></span>Tests
-                  passing
-                </span>
-              </div>
-            </div>
-            <div class="card__body card__body--tight">
-              <ul class="list">
-                <li class="list__row">
-                  <span class="list__icon state--open">
-                    <span class="icon" data-icon="issue" data-icon-size="18"></span>
-                  </span>
-                  <div class="list__main">
-                    <div class="list__title">A push may not create a repository</div>
-                    <div class="list__meta">#11 opened by anner · 2 hours ago</div>
-                  </div>
-                  <span class="pill pill--open">Open</span>
-                </li>
-                <li class="list__row">
-                  <span class="list__icon state--merged">
-                    <span class="icon" data-icon="pull" data-icon-size="18"></span>
-                  </span>
-                  <div class="list__main">
-                    <div class="list__title">Squash only, with the review that earned it</div>
-                    <div class="list__meta">#84 by bjorn · 1 hour ago</div>
-                  </div>
-                  <span class="pill pill--merged">Merged</span>
-                </li>
-                <li class="list__row">
-                  <span class="list__icon state--info">
-                    <span class="icon" data-icon="branch" data-icon-size="18"></span>
-                  </span>
-                  <div class="list__main">
-                    <div class="list__title">proposal/anner/fix-hook-signature</div>
-                    <div class="list__meta">12 commits · one review required</div>
-                  </div>
-                  <span class="pill pill--brand">Proposal</span>
-                </li>
-              </ul>
-            </div>
-            <div class="card__foot">
-              <div class="cluster">
-                <span class="state state--open">
-                  <span class="state__icon" data-icon="check" data-icon-size="16"></span>Merge
-                  ready
-                </span>
-                <span class="muted small">2 approvals · checks passing</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
+
+      <figure class="landing-shot landing-shot--hero">
+        <img
+          class="shot-light"
+          src="screenshots/issues-light.png"
+          alt="The Korrekt issue console: a filter rail, a list of issues and the selected issue's labels, milestone, assignee and comment thread."
+          width="1440"
+          height="768"
+        />
+        <img
+          class="shot-dusk"
+          src="screenshots/issues-dusk.png"
+          alt="The Korrekt issue console in the dusk theme, showing the same filters, issue list and selected issue."
+          width="1440"
+          height="768"
+        />
+        <figcaption>
+          The issue console in the demo repository: filters, records and the selected issue in one
+          shell.
+        </figcaption>
+      </figure>
 
       <section class="landing-section" id="features" aria-labelledby="features-title">
         <div class="landing-section__head">
@@ -254,6 +214,34 @@
           Also: releases and assets, webhooks, push mirrors, a resumable importer, notifications,
           organisation teams and a fail-closed audit log.
         </p>
+      </section>
+
+      <section class="landing-section" id="console" aria-labelledby="console-title">
+        <div class="landing-section__head">
+          <p class="landing-eyebrow">Inside the forge</p>
+          <h2 id="console-title">The tree, the branch rail and the file in one console.</h2>
+          <p class="lede">
+            Code, issues and pull requests share the same shell. A branch is a URL, a file is a
+            record, and its history is one click away.
+          </p>
+        </div>
+        <figure class="landing-shot landing-shot--wide">
+          <img
+            class="shot-light"
+            src="screenshots/code-light.png"
+            alt="The file console: a tree and branch rail beside compose.yaml, with its blame and history tabs."
+            width="1024"
+            height="768"
+          />
+          <img
+            class="shot-dusk"
+            src="screenshots/code-dusk.png"
+            alt="The same file console in the dusk theme."
+            width="1024"
+            height="768"
+          />
+          <figcaption>compose.yaml on main, with the tree and branch rail beside it.</figcaption>
+        </figure>
       </section>
 
       <section class="landing-section" id="principles" aria-labelledby="principles-title">
@@ -439,7 +427,7 @@
           <span class="brand__mark" aria-hidden="true">K</span>
           <div>
             <strong>Korrekt</strong>
-            <p class="muted small">Swedish for correct.</p>
+            <p class="muted small">Correct, misspelled. Something unfinished.</p>
           </div>
         </div>
         <nav aria-label="Footer">
