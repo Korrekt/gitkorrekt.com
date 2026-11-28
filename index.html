@@ -55,366 +55,391 @@
       </nav>
     </header>
 
-    <main id="main" class="wrap page">
-      <div class="notice notice--fail landing-status">
-        <span class="icon" data-icon="triangle-alert" data-icon-size="18"></span>
-        <div>
-          <strong>Under development. Do not use in production.</strong>
-          The backend storage format is not stable yet: an upgrade may not read what an earlier
-          build wrote. Develop with Korrekt; do not deploy it.
+    <main id="main">
+      <div class="landing-alert" role="status">
+        <div class="wrap landing-alert__inner">
+          <span class="icon" data-icon="triangle-alert" data-icon-size="18"></span>
+          <p>
+            <strong>Under development. Do not use in production.</strong>
+            The backend storage format is not stable yet. Develop with Korrekt; do not deploy it.
+          </p>
         </div>
       </div>
 
-      <section class="landing-hero" aria-labelledby="hero-title">
-        <div>
-          <p class="landing-eyebrow">Self-hosted Git forge — under development</p>
-          <h1 class="landing-hero__title" id="hero-title">
-            A Git forge that speaks GitHub Enterprise Server.
-          </h1>
-          <p class="lede landing-hero__lede">
-            <code>git</code>, <code>gh</code> and your editor work unmodified. Issues, pull
-            requests, reviews, approvals, CI and search are one service you run yourself. It is
-            under active development: the storage format is not stable yet, so do not use it in
-            production.
-          </p>
-          <div class="cluster landing-hero__actions">
-            <a class="btn btn--primary" href="#run">Run the development stack</a>
-            <a class="btn" href="#features">See what it does</a>
+      <section class="landing-band landing-band--yellow" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="landing-hero">
+            <div class="landing-hero__copy">
+              <p class="landing-eyebrow">Self-hosted Git forge — under development</p>
+              <h1 class="landing-hero__title" id="hero-title">
+                A Git forge that speaks GitHub Enterprise Server.
+              </h1>
+              <p class="lede landing-hero__lede">
+                <code>git</code>, <code>gh</code> and your editor work unmodified. Issues, pull
+                requests, reviews, approvals, CI and search are one service you run yourself. It is
+                under active development: the storage format is not stable yet, so do not use it in
+                production.
+              </p>
+              <div class="cluster landing-hero__actions">
+                <a class="btn btn--dark" href="#run">Run the development stack</a>
+                <a class="btn btn--ghost" href="#features">See what it does</a>
+              </div>
+              <p class="landing-hero__note small">
+                MIT licensed · development build · not for production
+              </p>
+            </div>
+            <figure class="landing-shot landing-shot--hero">
+              <img
+                class="shot-light"
+                src="screenshots/issues-light.png"
+                alt="The Korrekt issue console: a filter rail, a list of issues and the selected issue's labels, milestone, assignee and comment thread."
+                width="1024"
+                height="768"
+              />
+              <img
+                class="shot-dusk"
+                src="screenshots/issues-dusk.png"
+                alt="The Korrekt issue console in the dusk theme, showing the same filters, issue list and selected issue."
+                width="1024"
+                height="768"
+              />
+              <figcaption>
+                The issue console in the demo repository: filters, records and the selected issue in
+                one shell.
+              </figcaption>
+            </figure>
           </div>
-          <p class="landing-hero__note muted small">
-            MIT licensed · development build · not for production
-          </p>
-        </div>
-
-      </section>
-
-      <figure class="landing-shot landing-shot--hero">
-        <img
-          class="shot-light"
-          src="screenshots/issues-light.png"
-          alt="The Korrekt issue console: a filter rail, a list of issues and the selected issue's labels, milestone, assignee and comment thread."
-          width="1440"
-          height="768"
-        />
-        <img
-          class="shot-dusk"
-          src="screenshots/issues-dusk.png"
-          alt="The Korrekt issue console in the dusk theme, showing the same filters, issue list and selected issue."
-          width="1440"
-          height="768"
-        />
-        <figcaption>
-          The issue console in the demo repository: filters, records and the selected issue in one
-          shell.
-        </figcaption>
-      </figure>
-
-      <section class="landing-section" id="features" aria-labelledby="features-title">
-        <div class="landing-section__head">
-          <p class="landing-eyebrow">The forge</p>
-          <h2 id="features-title">Everything around the patch, in one place.</h2>
-          <p class="lede">
-            Korrekt owns identity, policy and review state. Enroute serves the Git wire protocol,
-            stores objects and holds refs, so Korrekt never reimplements Git.
-          </p>
-        </div>
-        <div class="landing-grid">
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="branch" data-icon-size="18"></span>
-              <h3 class="card__title">Git over HTTPS</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Clone, push, fetch, branch and tag over smart HTTP. Branch protection and policy run
-              before a ref moves.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="issue" data-icon-size="18"></span>
-              <h3 class="card__title">Issues</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Labels, milestones, assignees, dependencies, priority and dates. Filter with the same
-              qualifiers the API accepts.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="pull" data-icon-size="18"></span>
-              <h3 class="card__title">Pull requests</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Reviews, review threads, suggested changes and closing keywords. One console spans
-              every repository you can read.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="shield-check" data-icon-size="18"></span>
-              <h3 class="card__title">Approvals that mean something</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Per-path rules: one frontend reviewer and one lead for <code>frontend/</code>, three
-              factory approvals for <code>factory/</code>. A hold is a gate, not a comment.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="workflow" data-icon-size="18"></span>
-              <h3 class="card__title">CI with a lease</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              A pipeline format we own, a leased runner, short-lived per-job capabilities and OIDC
-              identity tokens. No long-lived secrets in a job.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="search" data-icon-size="18"></span>
-              <h3 class="card__title">Search with GitHub qualifiers</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Repositories, issues and pulls. A trigram index earns its keep; qualifier-only queries
-              still scan.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="key" data-icon-size="18"></span>
-              <h3 class="card__title">Identity without passwords</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              OIDC, passkeys and one-time codes. No self-registration, and no credential is ever
-              emailed.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="grid" data-icon-size="18"></span>
-              <h3 class="card__title">Four views, one list</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Board, backlog, issues and Gantt are projections of the same filtered list. A board
-              belongs to a repository or a group.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="server" data-icon-size="18"></span>
-              <h3 class="card__title">Operable, not production-ready</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Three store voters, lease-based queues and verified snapshots are designed and
-              drilled. The storage format can still change, so keep this off a forge you depend on.
-            </div>
-          </article>
-        </div>
-        <p class="muted small row-gap">
-          Also: releases and assets, webhooks, push mirrors, a resumable importer, notifications,
-          organisation teams and a fail-closed audit log.
-        </p>
-      </section>
-
-      <section class="landing-section" id="console" aria-labelledby="console-title">
-        <div class="landing-section__head">
-          <p class="landing-eyebrow">Inside the forge</p>
-          <h2 id="console-title">The tree, the branch rail and the file in one console.</h2>
-          <p class="lede">
-            Code, issues and pull requests share the same shell. A branch is a URL, a file is a
-            record, and its history is one click away.
-          </p>
-        </div>
-        <figure class="landing-shot landing-shot--wide">
-          <img
-            class="shot-light"
-            src="screenshots/code-light.png"
-            alt="The file console: a tree and branch rail beside compose.yaml, with its blame and history tabs."
-            width="1024"
-            height="768"
-          />
-          <img
-            class="shot-dusk"
-            src="screenshots/code-dusk.png"
-            alt="The same file console in the dusk theme."
-            width="1024"
-            height="768"
-          />
-          <figcaption>compose.yaml on main, with the tree and branch rail beside it.</figcaption>
-        </figure>
-      </section>
-
-      <section class="landing-section" id="principles" aria-labelledby="principles-title">
-        <div class="landing-section__head">
-          <p class="landing-eyebrow">Why this exists</p>
-          <h2 id="principles-title">We judge the patch, not the author.</h2>
-          <p class="lede">
-            Software is cheap to produce now. The advantage is how fast an idea becomes something
-            that works. A forge that spends its time deciding who is allowed to write hands that
-            time to someone who does not care.
-          </p>
-        </div>
-        <div class="landing-grid landing-grid--two">
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="check" data-icon-size="18"></span>
-              <h3 class="card__title">It has tests.</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Behaviour the change introduces or fixes is covered by a test that would fail without
-              it. The hook path is security-critical; it is never exempt.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="people" data-icon-size="18"></span>
-              <h3 class="card__title">It was reviewed.</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              Someone read the diff and the reasoning and will put their name on it. Review is where
-              judgement enters, and it is the only place it needs to.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="scale" data-icon-size="18"></span>
-              <h3 class="card__title">It is in scope.</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              It belongs in a forge. Meet those three and it goes in, whoever or whatever wrote it.
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="sparkles" data-icon-size="18"></span>
-              <h3 class="card__title">Free means free.</h3>
-            </div>
-            <div class="card__body landing-card__body">
-              No seat count, no paid tier, no security control sold as an upgrade. The whole forge
-              is one MIT-licensed build.
-            </div>
-          </article>
         </div>
       </section>
 
-      <section class="landing-section" id="scope" aria-labelledby="scope-title">
-        <div class="landing-section__head">
-          <p class="landing-eyebrow">What it is not</p>
-          <h2 id="scope-title">Small on purpose.</h2>
-          <p class="lede">
-            Each of these is a decision with a reason, not a gap waiting to be filled.
+      <section class="landing-band" id="features" aria-labelledby="features-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">The forge</p>
+            <h2 id="features-title">Everything around the patch, in one place.</h2>
+            <p class="lede">
+              Korrekt owns identity, policy and review state. Enroute serves the Git wire protocol,
+              stores objects and holds refs, so Korrekt never reimplements Git.
+            </p>
+          </div>
+          <div class="landing-grid">
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="branch" data-icon-size="18"></span>
+                <h3 class="card__title">Git over HTTPS</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Clone, push, fetch, branch and tag over smart HTTP. Branch protection and policy run
+                before a ref moves.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="issue" data-icon-size="18"></span>
+                <h3 class="card__title">Issues</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Labels, milestones, assignees, dependencies, priority and dates. Filter with the same
+                qualifiers the API accepts.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="pull" data-icon-size="18"></span>
+                <h3 class="card__title">Pull requests</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Reviews, review threads, suggested changes and closing keywords. One console spans
+                every repository you can read.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="shield-check" data-icon-size="18"></span>
+                <h3 class="card__title">Approvals that mean something</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Per-path rules: one frontend reviewer and one lead for <code>frontend/</code>, three
+                factory approvals for <code>factory/</code>. A hold is a gate, not a comment.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="workflow" data-icon-size="18"></span>
+                <h3 class="card__title">CI with a lease</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                A pipeline format we own, a leased runner, short-lived per-job capabilities and OIDC
+                identity tokens. No long-lived secrets in a job.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="search" data-icon-size="18"></span>
+                <h3 class="card__title">Search with GitHub qualifiers</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Repositories, issues and pulls. A trigram index earns its keep; qualifier-only queries
+                still scan.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="key" data-icon-size="18"></span>
+                <h3 class="card__title">Identity without passwords</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                OIDC, passkeys and one-time codes. No self-registration, and no credential is ever
+                emailed.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="grid" data-icon-size="18"></span>
+                <h3 class="card__title">Four views, one list</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Board, backlog, issues and Gantt are projections of the same filtered list. A board
+                belongs to a repository or a group.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="server" data-icon-size="18"></span>
+                <h3 class="card__title">Operable, not production-ready</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Three store voters, lease-based queues and verified snapshots are designed and
+                drilled. The storage format can still change, so keep this off a forge you depend on.
+              </div>
+            </article>
+          </div>
+          <p class="muted small row-gap">
+            Also: releases and assets, webhooks, push mirrors, a resumable importer, notifications,
+            organisation teams and a fail-closed audit log.
           </p>
-        </div>
-        <div class="card landing-grid">
-          <ul class="list">
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">No SSH transport.</div>
-                <div class="list__meta">HTTPS only. One transport, one authorization path.</div>
-              </div>
-            </li>
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">No Git LFS.</div>
-                <div class="list__meta">A repository that needs it needs different software.</div>
-              </div>
-            </li>
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">No forks.</div>
-                <div class="list__meta">
-                  Contributions arrive as proposal branches inside one repository.
-                </div>
-              </div>
-            </li>
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">Squash only.</div>
-                <div class="list__meta">
-                  Merge commits and rebase merges cannot be produced, and pretending otherwise would
-                  lose review fidelity.
-                </div>
-              </div>
-            </li>
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">No GitHub Actions or GitLab API.</div>
-                <div class="list__meta">One compatibility surface, done properly.</div>
-              </div>
-            </li>
-            <li class="list__row">
-              <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
-              <div class="list__main">
-                <div class="list__title">No wiki, registry, Pages or Discussions.</div>
-                <div class="list__meta">Harbor and ECR do registries better than a forge can.</div>
-              </div>
-            </li>
-          </ul>
         </div>
       </section>
 
-      <section class="landing-section" id="run" aria-labelledby="run-title">
-        <div class="landing-section__head">
-          <p class="landing-eyebrow">Run it</p>
-          <h2 id="run-title">One command for the development stack.</h2>
-          <p class="lede">
-            Compose brings up Enroute, the store, the app, the proxy, the runner, a development IdP
-            and a mail sink. The app runs your checkout under <code>bun --watch</code>. This is for
-            developing Korrekt, not for hosting work you cannot lose.
-          </p>
+      <section class="landing-band landing-band--dark" id="console" aria-labelledby="console-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">Inside the forge</p>
+            <h2 id="console-title">The tree, the branch rail and the file in one console.</h2>
+            <p class="lede">
+              Code, issues and pull requests share the same shell. A branch is a URL, a file is a
+              record, and its history is one click away.
+            </p>
+          </div>
+          <figure class="landing-shot landing-shot--wide">
+            <img
+              class="shot-light"
+              src="screenshots/code-light.png"
+              alt="The file console: a tree and branch rail beside compose.yaml, with its blame and history tabs."
+              width="1024"
+              height="768"
+            />
+            <img
+              class="shot-dusk"
+              src="screenshots/code-dusk.png"
+              alt="The same file console in the dusk theme."
+              width="1024"
+              height="768"
+            />
+            <figcaption>compose.yaml on main, with the tree and branch rail beside it.</figcaption>
+          </figure>
         </div>
-        <div class="landing-run">
-          <div>
-            <pre class="landing-command"><code><span class="prompt">$</span> <span class="command">cp</span> .env.example .env
-<span class="prompt">$</span> <span class="command">docker compose up -d</span>
-<span class="prompt">$</span> <span class="command">curl</span> -s http://github.localhost/healthz</code></pre>
-            <div class="notice notice--fail">
-              <span class="icon" data-icon="triangle-alert" data-icon-size="18"></span>
-              <div>
-                <strong>Do not use this in production.</strong>
-                The backend storage format is not stable yet, so an upgrade may not read what an
-                earlier build wrote. The stack is one store node, a development IdP, a mail sink and
-                plain HTTP on <code>*.localhost</code>. Develop with it; do not deploy it.
+      </section>
+
+      <section class="landing-band" id="principles" aria-labelledby="principles-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">Why this exists</p>
+            <h2 id="principles-title">We judge the patch, not the author.</h2>
+            <p class="lede">
+              Software is cheap to produce now. The advantage is how fast an idea becomes something
+              that works. A forge that spends its time deciding who is allowed to write hands that
+              time to someone who does not care.
+            </p>
+          </div>
+          <div class="landing-grid">
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="check" data-icon-size="18"></span>
+                <h3 class="card__title">It has tests.</h3>
               </div>
+              <div class="card__body landing-card__body">
+                Behaviour the change introduces or fixes is covered by a test that would fail without
+                it. The hook path is security-critical; it is never exempt.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="people" data-icon-size="18"></span>
+                <h3 class="card__title">It was reviewed.</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                Someone read the diff and the reasoning and will put their name on it. Review is where
+                judgement enters, and it is the only place it needs to.
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="scale" data-icon-size="18"></span>
+                <h3 class="card__title">It is in scope.</h3>
+              </div>
+              <div class="card__body landing-card__body">
+                It belongs in a forge. Meet those three and it goes in, whoever or whatever wrote it.
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-band landing-band--yellow" id="free" aria-labelledby="free-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-free">
+            <div>
+              <p class="landing-eyebrow">Free means free</p>
+              <h2 id="free-title">
+                No seat count. No paid tier. No security control sold as an upgrade.
+              </h2>
+              <p class="lede">
+                The whole forge is one MIT-licensed build. Audit, approvals and policy are in every
+                installation.
+              </p>
+            </div>
+            <div class="cluster">
+              <a class="btn btn--dark" href="#run">Run the development stack</a>
+              <a class="btn btn--ghost" href="#principles">Read the principles</a>
             </div>
           </div>
-          <div class="card">
-            <div class="card__head landing-card__head">
-              <span class="icon" data-icon="terminal" data-icon-size="18"></span>
-              <h3 class="card__title">You will need</h3>
+        </div>
+      </section>
+
+      <section class="landing-band landing-band--muted" id="scope" aria-labelledby="scope-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">What it is not</p>
+            <h2 id="scope-title">Small on purpose.</h2>
+            <p class="lede">
+              Each of these is a decision with a reason, not a gap waiting to be filled.
+            </p>
+          </div>
+          <div class="card landing-scope">
+            <ul class="list">
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">No SSH transport.</div>
+                  <div class="list__meta">HTTPS only. One transport, one authorization path.</div>
+                </div>
+              </li>
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">No Git LFS.</div>
+                  <div class="list__meta">A repository that needs it needs different software.</div>
+                </div>
+              </li>
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">No forks.</div>
+                  <div class="list__meta">
+                    Contributions arrive as proposal branches inside one repository.
+                  </div>
+                </div>
+              </li>
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">Squash only.</div>
+                  <div class="list__meta">
+                    Merge commits and rebase merges cannot be produced, and pretending otherwise would
+                    lose review fidelity.
+                  </div>
+                </div>
+              </li>
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">No GitHub Actions or GitLab API.</div>
+                  <div class="list__meta">One compatibility surface, done properly.</div>
+                </div>
+              </li>
+              <li class="list__row">
+                <span class="list__icon"><span class="icon" data-icon="x" data-icon-size="18"></span></span>
+                <div class="list__main">
+                  <div class="list__title">No wiki, registry, Pages or Discussions.</div>
+                  <div class="list__meta">Harbor and ECR do registries better than a forge can.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-band landing-band--dark" id="run" aria-labelledby="run-title">
+        <div class="wrap landing-band__inner">
+          <div class="landing-section__head">
+            <p class="landing-eyebrow">Run it</p>
+            <h2 id="run-title">One command for the development stack.</h2>
+            <p class="lede">
+              Compose brings up Enroute, the store, the app, the proxy, the runner, a development IdP
+              and a mail sink. The app runs your checkout under <code>bun --watch</code>. This is for
+              developing Korrekt, not for hosting work you cannot lose.
+            </p>
+          </div>
+          <div class="landing-run">
+            <div>
+              <pre class="landing-command"><code><span class="prompt">$</span> <span class="command">cp</span> .env.example .env
+  <span class="prompt">$</span> <span class="command">docker compose up -d</span>
+  <span class="prompt">$</span> <span class="command">curl</span> -s http://github.localhost/healthz</code></pre>
+              <div class="notice notice--fail">
+                <span class="icon" data-icon="triangle-alert" data-icon-size="18"></span>
+                <div>
+                  <strong>Do not use this in production.</strong>
+                  The backend storage format is not stable yet, so an upgrade may not read what an
+                  earlier build wrote. The stack is one store node, a development IdP, a mail sink and
+                  plain HTTP on <code>*.localhost</code>. Develop with it; do not deploy it.
+                </div>
+              </div>
             </div>
-            <div class="card__body card__body--tight">
-              <ul class="list">
-                <li class="list__row">
-                  <div class="list__main">
-                    <div class="list__title">Docker or Podman with Compose v2.</div>
-                    <div class="list__meta">The stack runs nothing on the host.</div>
-                  </div>
-                </li>
-                <li class="list__row">
-                  <div class="list__main">
-                    <div class="list__title">A hostname and a TLS certificate.</div>
-                    <div class="list__meta">The proxy is the only published port.</div>
-                  </div>
-                </li>
-                <li class="list__row">
-                  <div class="list__main">
-                    <div class="list__title">An S3-compatible bucket.</div>
-                    <div class="list__meta">Uploads and job logs stay out of the replica.</div>
-                  </div>
-                </li>
-                <li class="list__row">
-                  <div class="list__main">
-                    <div class="list__title">About 1 GB of RAM.</div>
-                    <div class="list__meta">Plus whatever your runners need.</div>
-                  </div>
-                </li>
-              </ul>
+            <div class="card">
+              <div class="card__head landing-card__head">
+                <span class="icon" data-icon="terminal" data-icon-size="18"></span>
+                <h3 class="card__title">You will need</h3>
+              </div>
+              <div class="card__body card__body--tight">
+                <ul class="list">
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">Docker or Podman with Compose v2.</div>
+                      <div class="list__meta">The stack runs nothing on the host.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">A hostname and a TLS certificate.</div>
+                      <div class="list__meta">The proxy is the only published port.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">An S3-compatible bucket.</div>
+                      <div class="list__meta">Uploads and job logs stay out of the replica.</div>
+                    </div>
+                  </li>
+                  <li class="list__row">
+                    <div class="list__main">
+                      <div class="list__title">About 1 GB of RAM.</div>
+                      <div class="list__meta">Plus whatever your runners need.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
