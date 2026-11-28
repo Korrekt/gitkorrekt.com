@@ -145,8 +145,8 @@
   color: var(--header-ink);
 }
 .btn--dark:hover {
-  background: #000;
-  border-color: #000;
+  background: var(--ink);
+  border-color: var(--ink);
 }
 .btn--ghost {
   background: transparent;
