@@ -43,8 +43,26 @@ capture the issue console at `/octocat/enroute-041/issues?selected=49` and
 
 ## Deploy
 
-GitHub Pages serves the repository root. `CNAME` binds the site to
-`gitkorrekt.com`.
+GitHub Pages serves the repository root (`main`, `/`) with `.nojekyll`; the
+custom domain is `gitkorrekt.com` and `CNAME` binds it.
+
+At the DNS provider, replace the parking records with GitHub Pages:
+
+| Type  | Name  | Value                    |
+| ----- | ----- | ------------------------ |
+| A     | `@`   | `185.199.108.153`        |
+| A     | `@`   | `185.199.109.153`        |
+| A     | `@`   | `185.199.110.153`        |
+| A     | `@`   | `185.199.111.153`        |
+| AAAA  | `@`   | `2606:50c0:8000::153`    |
+| AAAA  | `@`   | `2606:50c0:8001::153`    |
+| AAAA  | `@`   | `2606:50c0:8002::153`    |
+| AAAA  | `@`   | `2606:50c0:8003::153`    |
+| CNAME | `www` | `korrekt.github.io`      |
+
+Once the domain resolves to Pages, GitHub issues the certificate for
+`gitkorrekt.com` (before that it only has `*.github.io`). Then enable
+**Enforce HTTPS** in the repository's Pages settings.
 
 ## License
 
